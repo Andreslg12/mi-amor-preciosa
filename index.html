@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 4 Meses, Mi Cielo ❤️</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Great Vibes (Cursiva elegante), Playfair Display (Editorial romántica) & Plus Jakarta Sans (Moderna legible) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp romantic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFF9F5',
+                        blush: '#FCE7EC',
+                        roseSoft: '#F4C2CE',
+                        wine: '#6E1E33',
+                        wineDark: '#4A1020',
+                        gold: '#C99E52',
+                        goldLight: '#EAD3A3',
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'romantic': '0 20px 50px -12px rgba(110, 30, 51, 0.14)',
+                        'gold-glow': '0 10px 30px -5px rgba(201, 158, 82, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y variables personalizadas */
+        :root {
+            --bg-cream: #FFF9F5;
+            --wine: #6E1E33;
+            --gold: #C99E52;
+            --blush: #FCE7EC;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: #3D1A24;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(252, 231, 236, 0.8) 0%, transparent 45%),
+                radial-gradient(circle at 85% 35%, rgba(234, 211, 163, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(244, 194, 206, 0.45) 0%, transparent 50%);
+        }
+
+        /* Canvas de partículas flotantes de fondo */
+        #romance-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* Animación de latido suave */
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.12); }
+            70% { transform: scale(1); }
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2.4s infinite ease-in-out;
+        }
+
+        /* Animación flotante sutil */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s infinite ease-in-out;
+        }
+
+        /* Estilos del Sobre Interactivo 3D */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+
+        .envelope-card {
+            position: relative;
+            background: linear-gradient(145deg, #fffdfd 0%, #fceef2 100%);
+            border: 1px solid rgba(201, 158, 82, 0.4);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+            backface-visibility: hidden;
+        }
+
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #9E2A47, #591426);
+            box-shadow: 0 8px 20px rgba(89, 20, 38, 0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 26px rgba(89, 20, 38, 0.5), inset 0 2px 6px rgba(255,255,255,0.4);
+        }
+
+        /* Textura de papel antiguo elegante para la carta abierta */
+        .letter-paper {
+            background-color: #FFFCF9;
+            background-image: linear-gradient(to bottom, rgba(201, 158, 82, 0.08) 1px, transparent 1px);
+            background-size: 100% 2.1rem;
+            line-height: 2.1rem;
+        }
+
+        /* Tarjetas giratorias (Flip Cards) para "Razones por las que me haces feliz" */
+        .flip-card {
+            perspective: 1000px;
+            height: 230px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Toast de notificación elegante (reemplazo de alert) */
+        #toast-message {
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D9A5B3;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6E1E33;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-roseSoft selection:text-wineDark relative">
+
+    <!-- Canvas interactivo para lluvia de pétalos y corazones -->
+    <canvas id="romance-canvas"></canvas>
+
+    <!-- Barra de navegación flotante minimalista con controles interactivos -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-cream/80 border-b border-gold/20 px-4 py-3">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <a href="#inicio" class="flex items-center gap-2 text-wine font-serif font-semibold text-lg">
+                <span class="text-rose-500 animate-heartbeat inline-block">❤️</span>
+                <span>Para Mi Cielo</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-wine/80">
+                <a href="#contador" class="hover:text-wine transition">Nuestro Tiempo</a>
+                <a href="#carta" class="hover:text-wine transition">Carta para Ti</a>
+                <a href="#recuerdos" class="hover:text-wine transition">4 Meses Juntos</a>
+                <a href="#razones" class="hover:text-wine transition">Por Qué Te Amo</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Botón para pausar o reanudar lluvia de pétalos/corazones -->
+                <button id="toggle-particles-btn" 
+                        onclick="toggleParticles()" 
+                        title="Activar o pausar pétalos flotantes"
+                        class="px-3 py-1.5 rounded-full text-xs font-medium bg-blush/80 text-wine border border-roseSoft hover:bg-roseSoft/50 transition flex items-center gap-1.5 shadow-sm">
+                    <i id="particles-icon" class="fa-solid fa-sparkles text-gold"></i>
+                    <span id="particles-label">Pétalos: ON</span>
+                </button>
+
+                <!-- Botón para lanzar ráfaga de corazones -->
+                <button onclick="burstHearts(window.innerWidth / 2, window.innerHeight / 3, 35)" 
+                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-wine text-cream hover:bg-wineDark transition flex items-center gap-1.5 shadow-sm active:scale-95">
+                    <i class="fa-solid fa-heart text-rose-300"></i>
+                    <span>Lluvia de Amor</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         1. SECCIÓN PRINCIPAL (HERO) & CONTADOR EN TIEMPO REAL
+    ====================================================================== -->
+    <header id="inicio" class="relative pt-12 pb-16 md:pt-20 md:pb-24 px-4 overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <!-- Insignia conmemorativa -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-gold/40 shadow-sm mb-6 animate-float">
+                <span class="w-2 h-2 rounded-full bg-wine animate-ping"></span>
+                <span class="text-xs md:text-sm font-semibold tracking-widest uppercase text-wine">Edición Especial · 4 Meses Juntos</span>
+            </div>
+
+            <!-- Título principal en cursiva elegante -->
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-wine drop-shadow-sm leading-tight mb-4">
+                Felices 4 Meses, Mi Cielo
+            </h1>
+
+            <!-- Subtítulo romántico -->
+            <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-wine/80 max-w-2xl mx-auto mb-10 leading-relaxed">
+                “Desde que llegaste a mi vida, cada día tiene más luz, más calma y una razón hermosa para sonreír.”
+            </p>
+
+            <!-- Tarjeta del Contador Dinámico en Tiempo Real -->
+            <div id="contador" class="bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-gold/35 shadow-romantic max-w-3xl mx-auto">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-6 border-b border-blush pb-4">
+                    <div class="flex items-center gap-2 text-wine font-serif font-semibold text-base sm:text-lg">
+                        <i class="fa-regular fa-clock text-gold"></i>
+                        <span>Tiempo amándote sin parar</span>
+                    </div>
+
+                    <!-- Selector discreto para ajustar la fecha exacta de inicio -->
+                    <div class="flex items-center gap-2 text-xs text-wine/70 bg-cream px-3 py-1.5 rounded-full border border-roseSoft/60">
+                        <label for="start-date-input" class="cursor-pointer font-medium">
+                            <i class="fa-regular fa-calendar-heart mr-1 text-wine"></i>Inicio:
+                        </label>
+                        <input type="date" id="start-date-input" 
+                               class="bg-transparent font-semibold text-wine focus:outline-none cursor-pointer"
+                               title="Ajusta aquí la fecha exacta en que empezaron">
+                    </div>
+                </div>
+
+                <!-- Grid de contadores -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+                    <!-- Meses -->
+                    <div class="col-span-2 sm:col-span-1 bg-gradient-to-b from-wine to-wineDark text-cream rounded-2xl p-4 shadow-md flex flex-col justify-center items-center">
+                        <span id="count-months" class="font-serif text-3xl sm:text-4xl font-bold text-goldLight">4</span>
+                        <span class="text-xs uppercase tracking-wider mt-1 opacity-90">Meses</span>
+                    </div>
+
+                    <!-- Días totales -->
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 flex flex-col justify-center items-center">
+                        <span id="count-days" class="font-serif text-2xl sm:text-3xl font-bold text-wine">122</span>
+                        <span class="text-xs uppercase tracking-wider text-wine/70 mt-1">Días</span>
+                    </div>
+
+                    <!-- Horas -->
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 flex flex-col justify-center items-center">
+                        <span id="count-hours" class="font-serif text-2xl sm:text-3xl font-bold text-wine">00</span>
+                        <span class="text-xs uppercase tracking-wider text-wine/70 mt-1">Horas</span>
+                    </div>
+
+                    <!-- Minutos -->
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 flex flex-col justify-center items-center">
+                        <span id="count-minutes" class="font-serif text-2xl sm:text-3xl font-bold text-wine">00</span>
+                        <span class="text-xs uppercase tracking-wider text-wine/70 mt-1">Minutos</span>
+                    </div>
+
+                    <!-- Segundos -->
+                    <div class="bg-cream border border-roseSoft/70 rounded-2xl p-4 flex flex-col justify-center items-center">
+                        <span id="count-seconds" class="font-serif text-2xl sm:text-3xl font-bold text-gold">00</span>
+                        <span class="text-xs uppercase tracking-wider text-wine/70 mt-1">Segundos</span>
+                    </div>
+                </div>
+
+                <p id="date-summary-text" class="text-xs sm:text-sm text-wine/70 mt-5 italic">
+                    Celebrando cada segundo a tu lado, mi cielo ✨
+                </p>
+            </div>
+
+            <!-- Botón CTA para bajar a la carta -->
+            <div class="mt-10">
+                <a href="#carta" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-wine text-cream font-medium shadow-romantic hover:bg-wineDark hover:-translate-y-0.5 transition duration-300">
+                    <span>Leer tu carta de 4 meses</span>
+                    <i class="fa-solid fa-envelope-open-text text-goldLight"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Divisor ornamental -->
+    <div class="flex items-center justify-center gap-4 my-2 px-4 opacity-70">
+        <div class="h-px bg-gradient-to-r from-transparent via-gold to-transparent w-24 sm:w-40"></div>
+        <i class="fa-solid fa-heart text-wine text-sm"></i>
+        <div class="h-px bg-gradient-to-r from-transparent via-gold to-transparent w-24 sm:w-40"></div>
+    </div>
+
+    <!-- =====================================================================
+         2. CARTA DE AMOR INTERACTIVA (SOBRE CON ANIMACIÓN DE APERTURA)
+    ====================================================================== -->
+    <section id="carta" class="py-16 md:py-24 px-4 relative z-10">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Con todo mi corazón</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-2">Una Carta Para Ti, Mi Cielo</h2>
+                <p class="text-sm sm:text-base text-wine/75 mt-2">Guardo aquí todo lo que siento por ti y lo feliz que me haces.</p>
+            </div>
+
+            <!-- Contenedor del Sobre Interactivo -->
+            <div id="envelope-container" class="envelope-wrapper">
+                <!-- Estado Cerrado (Portada del sobre) -->
+                <div id="envelope-closed" 
+                     onclick="openLoveLetter()" 
+                     role="button"
+                     tabindex="0"
+                     aria-label="Abrir carta de amor para mi cielo"
+                     class="envelope-card cursor-pointer rounded-3xl p-8 sm:p-14 text-center shadow-romantic hover:shadow-gold-glow group relative overflow-hidden">
+                    
+                    <!-- Detalles de esquinas doradas -->
+                    <div class="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-gold/50 rounded-tl-lg"></div>
+                    <div class="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-gold/50 rounded-tr-lg"></div>
+                    <div class="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-gold/50 rounded-bl-lg"></div>
+                    <div class="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-gold/50 rounded-br-lg"></div>
+
+                    <!-- Solapa decorativa superior -->
+                    <div class="envelope-flap mb-6">
+                        <div class="inline-block px-4 py-1 rounded-full bg-blush text-wine text-xs font-semibold tracking-wider uppercase">
+                            Para: El amor de mi vida
+                        </div>
+                    </div>
+
+                    <!-- Sello de cera central interactivo -->
+                    <div class="my-6 flex justify-center">
+                        <div class="wax-seal w-24 h-24 rounded-full flex items-center justify-center text-goldLight text-3xl border-2 border-gold/60 relative">
+                            <i class="fa-solid fa-heart animate-heartbeat"></i>
+                            <span class="absolute -bottom-1 -right-1 bg-cream text-wine text-[10px] font-bold px-2 py-0.5 rounded-full border border-gold shadow">
+                                4M
+                            </span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-script text-4xl sm:text-5xl text-wine mb-3 group-hover:scale-105 transition-transform">
+                        Toca para leer mi carta para ti, cielo
+                    </h3>
+                    <p class="text-sm text-wine/70 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-hand-pointer text-gold animate-bounce"></i>
+                        <span>Haz clic sobre el sobre para abrirlo</span>
+                    </p>
+                </div>
+
+                <!-- Estado Abierto (Contenido completo de la carta) -->
+                <div id="letter-opened" class="hidden transform transition-all duration-700 opacity-0 translate-y-6">
+                    <div class="letter-paper rounded-3xl p-6 sm:p-12 shadow-romantic border border-gold/40 relative">
+                        
+                        <!-- Botón discreto para volver a cerrar el sobre -->
+                        <div class="flex justify-between items-center mb-6 border-b border-gold/25 pb-4">
+                            <span class="text-xs uppercase tracking-widest text-gold font-semibold">
+                                <i class="fa-solid fa-feather-pointed mr-1.5"></i>4 Meses de Nosotros
+                            </span>
+                            <button onclick="closeLoveLetter()" 
+                                    class="text-xs text-wine/60 hover:text-wine flex items-center gap-1 px-3 py-1 rounded-full bg-blush/50 hover:bg-blush transition">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Cerrar sobre</span>
+                            </button>
+                        </div>
+
+                        <!-- Cuerpo de la carta romántica -->
+                        <article class="space-y-5 text-wineDark/90 font-serif text-base sm:text-lg leading-relaxed">
+                            <p class="font-script text-4xl sm:text-5xl text-wine mb-4">Mi cielo,</p>
+
+                            <p>
+                                Hoy cumplimos <strong>4 meses</strong> y siento que el pecho se me queda corto para expresar todo lo que has llegado a significar para mí en este tiempo. A veces pienso en cómo eran mis días antes de que entraras en mi vida y me doy cuenta de la diferencia tan enorme que haces. Llegaste con una calidez que me desarmó por completo, trayendo luz, calma, alegría y una ilusión que hacía tiempo no sentía tan viva.
+                            </p>
+
+                            <p>
+                                <strong>Cielo</strong>, gracias por ser exactamente como eres. Gracias por tu forma de mirar, por tu voz, por tu paciencia, por tus palabras y por esa manera tan auténtica que tienes de estar presente en mis días. Me enamora tu esencia, me encanta la dulzura con la que me tratas y me fascina descubrir cada día algo nuevo de ti que me hace querer quedarme un poquito más. Contigo todo fluye de una forma natural y bonita, como si nuestras piezas hubieran estado buscándose desde mucho antes de cruzarnos.
+                            </p>
+
+                            <p>
+                                Me haces increíblemente feliz, cielo. Me haces feliz en los momentos grandes y en los más simples; cuando salimos, cuando conversamos hasta tarde, cuando nos reímos sin parar y hasta en esos instantes tranquilos en los que solo basta estar cerca para sentirme en casa. Eres mi paz en medio del cansancio, mi sonrisa favorita del día y ese lugar seguro al que siempre quiero volver.
+                            </p>
+
+                            <p>
+                                Admiro profundamente tu corazón, tu forma de sentir y la luz que regalas sin darte cuenta. Estar a tu lado me inspira a ser mejor persona, a cuidar lo que tenemos con esmero y a valorar cada segundo que compartimos. Quiero que sepas que lo nuestro me importa con el alma, me ilusiona muchísimo lo que estamos construyendo y quiero seguir apostándole a nosotros con todo el cariño que llevo dentro.
+                            </p>
+
+                            <p>
+                                Estos 4 meses son apenas el primer capítulo de una historia que me muero de ganas de seguir escribiendo contigo, paso a paso, con complicidad, respeto y un amor que cada día crece más. Ojalá la vida nos regale muchísimos meses y años más, llenos de planes cumplidos, de abrazos apretados, de nuevas aventuras y de esa felicidad tan bonita que me das.
+                            </p>
+
+                            <p class="font-semibold text-wine">
+                                Gracias por llegar, por quedarte, por elegirme y por llenarme de tanta felicidad, mi cielo. Feliz cuarto mes. Te amo con todo mi corazón.
+                            </p>
+
+                            <div class="pt-6 border-t border-gold/25 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                                <div>
+                                    <p class="italic text-wine/80 text-base">Con todo mi amor,</p>
+                                    <p id="signature-display" 
+                                       contenteditable="true" 
+                                       title="Haz clic para escribir tu nombre aquí"
+                                       class="font-script text-4xl text-wine mt-1 border-b border-dashed border-gold/60 inline-block px-2 focus:outline-none focus:bg-blush/30 rounded">
+                                        Tu amor ❤️
+                                    </p>
+                                    <span class="block text-[11px] text-wine/50 font-sans mt-1">(Toca la firma si deseas poner tu nombre)</span>
+                                </div>
+
+                                <!-- Botón interactivo de abrazo y lluvia de amor -->
+                                <button id="send-hug-btn" 
+                                        onclick="triggerLoveHug(event)" 
+                                        class="px-6 py-3.5 rounded-full bg-gradient-to-r from-wine to-[#8E2440] text-cream font-sans text-sm font-semibold shadow-romantic hover:shadow-gold-glow hover:scale-105 active:scale-95 transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-heart-pulse text-rose-200 animate-pulse"></i>
+                                    <span>Enviar un abrazo / Lluvia de amor</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. GALERÍA / LÍNEA DE TIEMPO DE RECUERDOS (4 MESES JUNTOS)
+    ====================================================================== -->
+    <section id="recuerdos" class="py-16 md:py-24 px-4 bg-white/60 border-y border-gold/20 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Nuestra Historia Paso a Paso</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-2">4 Meses de Recuerdos Inolvidables</h2>
+                <p class="text-sm sm:text-base text-wine/75 max-w-xl mx-auto mt-2">
+                    Cada mes contigo ha tenido su propia magia. Puedes tocar el texto para personalizarlo o subir una foto especial de cada mes.
+                </p>
+            </div>
+
+            <!-- Grid de 4 tarjetas (Mes 1 al Mes 4) -->
+            <div id="timeline-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Las tarjetas se renderizan dinámicamente con JS y permiten edición y carga de foto local -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. RAZONES POR LAS QUE ME HACES TAN FELIZ (TARJETAS INTERACTIVAS)
+    ====================================================================== -->
+    <section id="razones" class="py-16 md:py-24 px-4 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Pequeños Grandes Detalles</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-2">Razones Por Las Que Me Haces Tan Feliz</h2>
+                <p class="text-sm sm:text-base text-wine/75 mt-2">
+                    Toca cada tarjeta para descubrir un mensaje especial para ti, <strong>mi cielo</strong> ✨
+                </p>
+            </div>
+
+            <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjetas giratorias generadas vía JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PIE DE PÁGINA ROMÁNTICO
+    ====================================================================== -->
+    <footer class="relative pt-16 pb-14 px-4 bg-gradient-to-b from-blush/50 to-blush border-t border-gold/30 text-center overflow-hidden z-10">
+        <div class="max-w-3xl mx-auto">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-white shadow-md text-wine text-2xl mb-6 animate-heartbeat">
+                ❤️
+            </div>
+
+            <h2 class="font-script text-4xl sm:text-6xl text-wine mb-4 leading-snug">
+                Por muchos meses y años más juntos, te amo con todo mi corazón
+            </h2>
+
+            <p class="font-serif italic text-wine/80 text-base sm:text-lg mb-8">
+                Gracias por ser mi persona favorita en el mundo, mi cielo.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                <button onclick="burstHearts(window.innerWidth / 2, window.innerHeight / 2, 45); showToast('¡Te mando un abrazo gigante lleno de amor, mi cielo! ❤️')" 
+                        class="px-6 py-3 rounded-full bg-wine text-cream text-sm font-medium shadow-md hover:bg-wineDark transition active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-sparkles text-goldLight"></i>
+                    <span>Celebrar Nuestro Amor</span>
+                </button>
+                <a href="#inicio" 
+                   class="px-5 py-3 rounded-full bg-white text-wine text-sm font-medium border border-roseSoft hover:bg-cream transition">
+                    Volver arriba ↑
+                </a>
+            </div>
+
+            <p class="text-xs text-wine/50">
+                Hecho con todo el amor del mundo para celebrar nuestros 4 meses · Siempre tuyo
+            </p>
+        </div>
+    </footer>
+
+    <!-- Notificación Flotante Elegante (Toast sin alert()) -->
+    <div id="toast-message" 
+         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-6 bg-wineDark/95 text-cream px-6 py-3.5 rounded-full shadow-2xl border border-gold/50 flex items-center gap-3 text-sm font-medium backdrop-blur-md max-w-[92vw]">
+        <span class="text-rose-300 text-lg animate-heartbeat">💖</span>
+        <span id="toast-text">¡Te amo muchísimo, mi cielo!</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT: INTERACTIVIDAD, CONTADOR, CARTA, FOTOS Y PARTÍCULAS
+    ====================================================================== -->
+    <script>
+        /* =====================================================================
+           1. SISTEMA DE PARTÍCULAS ROMÁNTICAS (PÉTALOS Y CORAZONES FLOTANTES)
+        ===================================================================== */
+        const canvas = document.getElementById('romance-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let burstParticles = [];
+        let particlesActive = true;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class RomanticParticle {
+            constructor(x, y, isBurst = false) {
+                this.isBurst = isBurst;
+                this.x = x !== undefined ? x : Math.random() * canvas.width;
+                this.y = y !== undefined ? y : (isBurst ? canvas.height / 2 : -20 - Math.random() * canvas.height);
+                this.size = isBurst ? (Math.random() * 14 + 10) : (Math.random() * 11 + 7);
+                this.type = Math.random() > 0.45 ? 'heart' : 'petal';
+                
+                const colors = [
+                    'rgba(219, 112, 147, 0.55)', // Rosa suave
+                    'rgba(158, 42, 71, 0.45)',   // Vino suave
+                    'rgba(244, 194, 206, 0.75)', // Rubor
+                    'rgba(201, 158, 82, 0.45)'   // Dorado sutil
+                ];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+
+                if (isBurst) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 6 + 2.5;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed - 2;
+                    this.alpha = 1;
+                    this.decay = Math.random() * 0.015 + 0.01;
+                } else {
+                    this.vx = (Math.random() - 0.5) * 0.8;
+                    this.vy = Math.random() * 1.1 + 0.5;
+                    this.alpha = Math.random() * 0.6 + 0.3;
+                    this.swayAngle = Math.random() * Math.PI * 2;
+                    this.swaySpeed = Math.random() * 0.02 + 0.01;
+                }
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.03;
+            }
+
+            update() {
+                if (this.isBurst) {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += 0.12; // Gravedad suave
+                    this.alpha -= this.decay;
+                    this.rotation += this.rotationSpeed * 2;
+                } else {
+                    this.swayAngle += this.swaySpeed;
+                    this.x += this.vx + Math.sin(this.swayAngle) * 0.5;
+                    this.y += this.vy;
+                    this.rotation += this.rotationSpeed;
+
+                    if (this.y > canvas.height + 20) {
+                        this.y = -20;
+                        this.x = Math.random() * canvas.width;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.fillStyle = this.color;
+
+                if (this.type === 'heart') {
+                    const s = this.size * 0.6;
+                    ctx.beginPath();
+                    ctx.moveTo(0, s * 0.3);
+                    ctx.bezierCurveTo(-s, -s * 0.6, -s * 1.6, s * 0.4, 0, s * 1.5);
+                    ctx.bezierCurveTo(s * 1.6, s * 0.4, s, -s * 0.6, 0, s * 0.3);
+                    ctx.fill();
+                } else {
+                    // Pétalo de rosa estilizado
+                    const s = this.size * 0.65;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, s * 0.55, s, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initAmbientParticles() {
+            particles = [];
+            const count = window.innerWidth < 640 ? 22 : 38;
+            for (let i = 0; i < count; i++) {
+                particles.push(new RomanticParticle());
+            }
+        }
+
+        function burstHearts(x, y, amount = 25) {
+            for (let i = 0; i < amount; i++) {
+                const p = new RomanticParticle(x, y, true);
+                p.type = 'heart';
+                burstParticles.push(p);
+            }
+        }
+
+        function toggleParticles() {
+            particlesActive = !particlesActive;
+            const label = document.getElementById('particles-label');
+            const icon = document.getElementById('particles-icon');
+            if (particlesActive) {
+                label.textContent = 'Pétalos: ON';
+                icon.className = 'fa-solid fa-sparkles text-gold';
+            } else {
+                label.textContent = 'Pétalos: OFF';
+                icon.className = 'fa-regular fa-circle-pause text-wine/50';
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (particlesActive) {
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+            }
+
+            // Ráfagas siempre se dibujan al hacer clic
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const bp = burstParticles[i];
+                bp.update();
+                bp.draw();
+                if (bp.alpha <= 0) {
+                    burstParticles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        /* =====================================================================
+           2. CONTADOR DINÁMICO EN TIEMPO REAL (4 MESES JUNTOS)
+        ===================================================================== */
+        const dateInput = document.getElementById('start-date-input');
+
+        // Calcular por defecto exactamente hace 4 meses desde hoy
+        function getDefaultFourMonthsAgo() {
+            const now = new Date();
+            const past = new Date(now.getFullYear(), now.getMonth() - 4, now.getDate(), 0, 0, 0);
+            const yyyy = past.getFullYear();
+            const mm = String(past.getMonth() + 1).padStart(2, '0');
+            const dd = String(past.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        // Cargar fecha guardada o usar hace 4 meses por defecto
+        const savedStartDate = localStorage.getItem('anniversary_start_date') || getDefaultFourMonthsAgo();
+        dateInput.value = savedStartDate;
+
+        dateInput.addEventListener('change', (e) => {
+            if (e.target.value) {
+                localStorage.setItem('anniversary_start_date', e.target.value);
+                updateRelationshipCounter();
+                showToast('Fecha de aniversario actualizada 💕');
+            }
+        });
+
+        function updateRelationshipCounter() {
+            const selectedStr = dateInput.value;
+            if (!selectedStr) return;
+
+            const [year, month, day] = selectedStr.split('-').map(Number);
+            const startDate = new Date(year, month - 1, day, 0, 0, 0);
+            const now = new Date();
+
+            let diffMs = now - startDate;
+            if (diffMs < 0) diffMs = 0;
+
+            // Cálculo exacto de meses calendario transcurridos
+            let months = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
+            if (now.getDate() < startDate.getDate()) {
+                months = Math.max(0, months - 1);
+            }
+
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const totalDays = Math.floor(totalSeconds / (3600 * 24));
+            const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            document.getElementById('count-months').textContent = months;
+            document.getElementById('count-days').textContent = totalDays;
+            document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('count-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('count-seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Formatear fecha legible en español
+            const opcionesFecha = { day: 'numeric', month: 'long', year: 'numeric' };
+            const fechaFormateada = startDate.toLocaleDateString('es-ES', opcionesFecha);
+            document.getElementById('date-summary-text').textContent = 
+                `Desde el ${fechaFormateada} · Cada segundo contigo vale oro, mi cielo ✨`;
+        }
+
+        /* =====================================================================
+           3. CARTA DE AMOR INTERACTIVA (ABRIR/CERRAR SOBRE & LLUVIA DE ABRAZOS)
+        ===================================================================== */
+        function openLoveLetter() {
+            const closedBox = document.getElementById('envelope-closed');
+            const openedBox = document.getElementById('letter-opened');
+
+            closedBox.classList.add('envelope-open');
+            burstHearts(window.innerWidth / 2, window.innerHeight / 2, 30);
+
+            setTimeout(() => {
+                closedBox.classList.add('hidden');
+                openedBox.classList.remove('hidden');
+                // Trigger reflow para transición suave
+                void openedBox.offsetWidth;
+                openedBox.classList.remove('opacity-0', 'translate-y-6');
+            }, 350);
+        }
+
+        function closeLoveLetter() {
+            const closedBox = document.getElementById('envelope-closed');
+            const openedBox = document.getElementById('letter-opened');
+
+            openedBox.classList.add('opacity-0', 'translate-y-6');
+            setTimeout(() => {
+                openedBox.classList.add('hidden');
+                closedBox.classList.remove('hidden', 'envelope-open');
+            }, 400);
+        }
+
+        function triggerLoveHug(event) {
+            const rect = event.currentTarget.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            burstHearts(centerX, centerY, 45);
+            showToast('¡Abrazo enviado directo a tu corazón, mi cielo! Te amo infinito ❤️');
+        }
+
+        // Guardar firma si el usuario la edita
+        const signatureEl = document.getElementById('signature-display');
+        const savedSig = localStorage.getItem('love_letter_signature');
+        if (savedSig) signatureEl.textContent = savedSig;
+        signatureEl.addEventListener('input', () => {
+            localStorage.setItem('love_letter_signature', signatureEl.textContent);
+        });
+
+        /* =====================================================================
+           4. LÍNEA DE TIEMPO DE 4 MESES (EDITABLE + SUBIDA DE FOTO LOCAL)
+        ===================================================================== */
+        const defaultMemories = [
+            {
+                month: 'Mes 1',
+                badge: 'El Comienzo',
+                icon: 'fa-seedling',
+                title: 'Cuando todo empezó a brillar',
+                text: 'Las primeras miradas, las mariposas en el estómago y esa sensación mágica de descubrir que contigo quería pasar todo mi tiempo, mi cielo.',
+                gradient: 'from-rose-100 via-blush to-amber-50',
+                img: 'mes1.JPEG'
+            },
+            {
+                month: 'Mes 2',
+                badge: 'Complicidad',
+                icon: 'fa-mug-hot',
+                title: 'Nuestras risas y charlas eternas',
+                text: 'Aprendimos a conocernos mejor, a reírnos hasta de las tonterías más simples y a sentir que el reloj vuela cada vez que estamos juntos.',
+                gradient: 'from-amber-50 via-rose-50 to-blush',
+                img: 'mes2.JPEG'
+            },
+            {
+                month: 'Mes 3',
+                badge: 'Conexión Real',
+                icon: 'fa-hand-holding-heart',
+                title: 'Mi lugar seguro eres tú',
+                text: 'Confirmé que no solo me encantas, sino que me das una paz inmensa. En tus abrazos encontré mi hogar favorito en el mundo.',
+                gradient: 'from-blush via-pink-50 to-amber-100/60',
+                img: 'mes3.JPEG'
+            },
+            {
+                month: 'Mes 4',
+                badge: 'Hoy · Aniversario',
+                icon: 'fa-crown',
+                title: '4 meses amándote cada día más',
+                text: 'Hoy celebro lo que somos y todo lo bonito que viene para nosotros. Gracias por estos 4 meses de felicidad pura, mi cielo.',
+                gradient: 'from-rose-200/70 via-blush to-goldLight/40',
+                img: 'mes4.JPEG'
+            }
+        ];
+
+        function renderTimeline() {
+            const grid = document.getElementById('timeline-grid');
+            grid.innerHTML = '';
+
+            defaultMemories.forEach((item, index) => {
+                const savedTitle = localStorage.getItem(`memory_title_${index}`) || item.title;
+                const savedText = localStorage.getItem(`memory_text_${index}`) || item.text;
+                const savedImg = localStorage.getItem(`memory_img_${index}`) || item.img; 
+
+                const card = document.createElement('div');
+                card.className = 'bg-cream rounded-3xl overflow-hidden border border-gold/30 shadow-romantic flex flex-col transition hover:-translate-y-1 duration-300';
+
+                card.innerHTML = `
+                    <!-- Área visual / Fotografía personalizable -->
+                    <div class="relative h-64 bg-gradient-to-br ${item.gradient} flex items-center justify-center overflow-hidden group">
+                        ${savedImg 
+                            ? `<img src="${savedImg}" alt="${item.month}" class="w-full h-full object-contain p-1.5 transition duration-500 group-hover:scale-105">`
+                            : `<div class="text-center p-6">
+                                 <div class="w-16 h-16 mx-auto rounded-2xl bg-white/85 shadow-sm flex items-center justify-center text-wine text-2xl mb-3">
+                                     <i class="fa-solid ${item.icon}"></i>
+                                 </div>
+                                 <p class="font-script text-3xl text-wine">${item.month} Juntos</p>
+                               </div>`
+                        }
+
+                        <!-- Insignia superior izquierda -->
+                        <span class="absolute top-3 left-3 px-3.5 py-1 rounded-full bg-wine/90 text-cream text-xs font-semibold tracking-wide shadow">
+                            ${item.month} · ${item.badge}
+                        </span>
+
+                        <!-- Botón discreto para subir foto desde el dispositivo -->
+                        <label class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-white/90 hover:bg-white text-wine text-xs font-medium shadow cursor-pointer flex hidden  items-center gap-1.5 transition backdrop-blur-sm">
+                            <i class="fa-solid fa-camera text-gold"></i>
+                            <span>${savedImg ? 'Cambiar foto' : 'Añadir foto'}</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="handleMemoryPhoto(event, ${index})">
+                        </label>
+                    </div>
+
+                    <!-- Contenido de texto editable -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 contenteditable="true"
+                                onblur="saveMemoryText(${index}, 'title', this.textContent)"
+                                class="font-serif text-xl font-bold text-wine mb-2 focus:outline-none focus:bg-blush/40 rounded px-1 -mx-1">
+                                ${savedTitle}
+                            </h3>
+                            <p contenteditable="true"
+                               onblur="saveMemoryText(${index}, 'text', this.textContent)"
+                               class="text-sm sm:text-base text-wineDark/80 leading-relaxed focus:outline-none focus:bg-blush/40 rounded px-1 -mx-1">
+                                ${savedText}
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-roseSoft/40 flex items-center justify-between text-[11px] text-wine/50 hidden">
+                            <span><i class="fa-solid fa-pen-to-square mr-1"></i>Toca el texto para editarlo</span>
+                            <span class="text-wine">❤️</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function saveMemoryText(index, field, value) {
+            localStorage.setItem(`memory_${field}_${index}`, value.trim());
+        }
+
+        function handleMemoryPhoto(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    localStorage.setItem(`memory_img_${index}`, e.target.result);
+                } catch (err) {
+                    // Si la imagen es muy pesada para localStorage, se muestra igual en la sesión actual
+                }
+                renderTimeline();
+                burstHearts(window.innerWidth / 2, window.innerHeight / 2, 20);
+                showToast('¡Recuerdo fotográfico añadido con amor! 📸❤️');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* =====================================================================
+           5. TARJETAS INTERACTIVAS: RAZONES POR LAS QUE ME HACES TAN FELIZ
+        ===================================================================== */
+        const reasonsData = [
+            {
+                icon: 'fa-sun',
+                frontTitle: 'Razón #1',
+                frontHint: 'Toca para descubrir',
+                backText: 'Porque iluminas hasta mis días más grises con una sola sonrisa tuya, mi cielo.'
+            },
+            {
+                icon: 'fa-dove',
+                frontTitle: 'Razón #2',
+                frontHint: 'Toca para descubrir',
+                backText: 'Porque a tu lado siento una paz que no había encontrado en ningún otro lugar.'
+            },
+            {
+                icon: 'fa-face-laugh-beam',
+                frontTitle: 'Razón #3',
+                frontHint: 'Toca para descubrir',
+                backText: 'Porque contigo me río con el alma y cada momento sencillo se vuelve inolvidable.'
+            },
+            {
+                icon: 'fa-heart',
+                frontTitle: 'Razón #4',
+                frontHint: 'Toca para descubrir',
+                backText: 'Por tu corazón tan noble, tu dulzura y la forma tan bonita en que me cuidas, cielo.'
+            },
+            {
+                icon: 'fa-star',
+                frontTitle: 'Razón #5',
+                frontHint: 'Toca para descubrir',
+                backText: 'Porque me inspiras a ser mejor persona y a construir un futuro hermoso juntos.'
+            },
+            {
+                icon: 'fa-infinity',
+                frontTitle: 'Razón #6',
+                frontHint: 'Toca para descubrir',
+                backText: 'Porque estos 4 meses contigo han sido los más felices de mi vida, y quiero muchos más.'
+            }
+        ];
+
+        function renderReasons() {
+            const grid = document.getElementById('reasons-grid');
+            grid.innerHTML = '';
+
+            reasonsData.forEach((reason) => {
+                const card = document.createElement('div');
+                card.className = 'flip-card cursor-pointer select-none';
+                card.onclick = function() {
+                    this.classList.toggle('flipped');
+                    if (this.classList.contains('flipped')) {
+                        const rect = this.getBoundingClientRect();
+                        burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+                    }
+                };
+
+                card.innerHTML = `
+                    <div class="flip-card-inner shadow-romantic rounded-3xl">
+                        <!-- Frente de la tarjeta -->
+                        <div class="flip-card-front bg-white border border-gold/35">
+                            <div class="w-14 h-14 rounded-full bg-blush flex items-center justify-center text-wine text-xl mb-4 shadow-inner">
+                                <i class="fa-solid ${reason.icon}"></i>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-wine">${reason.frontTitle}</h3>
+                            <span class="mt-2 text-xs text-gold font-medium flex items-center gap-1">
+                                <i class="fa-solid fa-rotate"></i> ${reason.frontHint}
+                            </span>
+                        </div>
+
+                        <!-- Reverso romántico -->
+                        <div class="flip-card-back bg-gradient-to-br from-wine to-wineDark text-cream border border-gold/50">
+                            <i class="fa-solid fa-heart text-goldLight text-lg mb-3"></i>
+                            <p class="font-serif italic text-base sm:text-lg leading-relaxed">
+                                “${reason.backText}”
+                            </p>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* =====================================================================
+           6. NOTIFICACIÓN ELEGANTE (TOAST) E INICIALIZACIÓN
+        ===================================================================== */
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-6');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-6');
+            }, 3500);
+        }
+
+        // Arrancar todo al cargar la ventana
+        window.onload = function() {
+            initAmbientParticles();
+            animateParticles();
+            updateRelationshipCounter();
+            setInterval(updateRelationshipCounter, 1000);
+            renderTimeline();
+            renderReasons();
+        };
+    </script>
+</body>
+</html>
